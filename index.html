@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 Drill2</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <h1>Heat Index Checker</h1>
+
+    <h5>Heat</h5>
+     <input type="text" class="form-control" id="temperature" placeholder="Heat (C)">
+     <br>
+     <h5>Humidity</h5>
+     <input type="text" class="form-control" id="humidity" placeholder="Humidity">
+
+    <button class="btn btn-info" onclick="Check()">verify</button>
+
+    <script>
+    function Check(){
+    let temperature = document.getElementById(temperature).value;
+    let humidity = document.getElementById(humidity).value;
+    let message;
+    
+    HeatIndex = temperature + (0.33 * humidity) - 4;
+
+
+        switch(true){
+            case(HeatIndex <= 24):
+                message = "Comfortable / Cool"
+            break;
+            case(HeatIndex <= 27):
+                message = "Warm"
+            break;
+            case (HeatIndex <= 31):
+                message = "Hot"
+            break;
+            case (HeatIndex <= 35):
+                message = "Very Hot / Caution"
+                break;
+            break;
+            case (HeatIndex >= 36):
+                message = "Extreme Heat /Danger"
+                break;
+        }
+             alert("Heat Index:" + message);
+}
+
+
+ </script>
+</body>
+</html>
